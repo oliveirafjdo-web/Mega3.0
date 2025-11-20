@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Importar Vendas — Mercado Livre</h1>
+
+<form method="POST" enctype="multipart/form-data">
+  <label>Selecione o arquivo (.xlsx ou .csv)</label>
+  <input type="file" name="arquivo" required>
+  <button class="btn btn-primary" type="submit">Importar</button>
+</form>
+
+<h2>Histórico de Importações</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Data</th>
+      <th>Total de Vendas</th>
+      <th>Status</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for imp in importacoes %}
+    <tr>
+      <td>{{ imp.id }}</td>
+      <td>{{ imp.data.strftime("%d/%m/%Y %H:%M") }}</td>
+      <td>{{ imp.total_vendas }}</td>
+      <td>{{ imp.status }}</td>
+      <td>
+        <a href="{{ url_for('excluir_importacao', id=imp.id) }}" 
+           class="btn btn-danger"
+           onclick="return confirm('Excluir esta importação? Isso apagará todas as vendas dela.');">
+           Excluir
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

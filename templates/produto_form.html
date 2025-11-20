@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+
+<form method="POST">
+  <label>Nome do Produto</label>
+  <input type="text" name="nome" value="{{ produto.nome if produto else '' }}" required>
+
+  <label>SKU</label>
+  <input type="text" name="sku" value="{{ produto.sku if produto else '' }}">
+
+  <label>Custo (R$)</label>
+  <input type="number" step="0.01" name="custo" value="{{ produto.custo if produto else '' }}" required>
+
+  <label>Preço de Venda (R$)</label>
+  <input type="number" step="0.01" name="preco" value="{{ produto.preco if produto else '' }}" required>
+
+  <label>Estoque Inicial</label>
+  <input type="number" name="estoque" value="{{ produto.estoque if produto else 0 }}" required>
+
+  <button class="btn btn-success" type="submit">Salvar</button>
+  <a href="{{ url_for('lista_produtos') }}" class="btn btn-danger">Cancelar</a>
+</form>
+
+{% endblock %}

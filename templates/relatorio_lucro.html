@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Relatório de Lucro</h1>
+
+<form method="GET">
+  <label>Data inicial:</label>
+  <input type="date" name="ini" value="{{ request.args.get('ini', '') }}">
+
+  <label>Data final:</label>
+  <input type="date" name="fim" value="{{ request.args.get('fim', '') }}">
+
+  <button class="btn btn-primary">Filtrar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Produto</th>
+      <th>Receita Bruta</th>
+      <th>Comissão ML</th>
+      <th>Imposto</th>
+      <th>Despesas</th>
+      <th>Custo</th>
+      <th>Receita Líquida</th>
+      <th>Lucro Líquido</th>
+      <th>Margem Líquida (%)</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for item in relatorio %}
+    <tr>
+      <td>{{ item.produto }}</td>
+      <td>R$ {{ "%.2f"|format(item.receita_bruta) }}</td>
+      <td>R$ {{ "%.2f"|format(item.comissao) }}</td>
+      <td>R$ {{ "%.2f"|format(item.imposto) }}</td>
+      <td>R$ {{ "%.2f"|format(item.despesas) }}</td>
+      <td>R$ {{ "%.2f"|format(item.custo) }}</td>
+      <td>R$ {{ "%.2f"|format(item.receita_liquida) }}</td>
+      <td>R$ {{ "%.2f"|format(item.lucro_liquido) }}</td>
+      <td>{{ "%.2f"|format(item.margem_liquida) }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+
+  <tfoot>
+    <tr style="background:#eef;">
+      <th>Total</th>
+      <th>R$ {{ "%.2f"|format(totais.receita_bruta) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.comissao) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.imposto) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.despesas) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.custo) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.receita_liquida) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.lucro_liquido) }}</th>
+      <th>{{ "%.2f"|format(totais.margem_liquida) }}%</th>
+    </tr>
+  </tfoot>
+</table>
+
+{% endblock %}

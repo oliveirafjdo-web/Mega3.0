@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vendas</h1>
+
+<h3>Filtrar por data</h3>
+
+<form method="GET">
+  <label>Data inicial:</label>
+  <input type="date" name="data_ini" value="{{ request.args.get('data_ini', '') }}">
+
+  <label>Data final:</label>
+  <input type="date" name="data_fim" value="{{ request.args.get('data_fim', '') }}">
+
+  <button class="btn btn-primary" type="submit">Filtrar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Data</th>
+      <th>Produto</th>
+      <th>Qtd</th>
+      <th>Receita Bruta</th>
+      <th>Comissão</th>
+      <th>Receita Líquida</th>
+      <th>Custo</th>
+      <th>Lucro</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in vendas %}
+    <tr>
+      <td>{{ v.id }}</td>
+      <td>{{ v.data.strftime("%d/%m/%Y") }}</td>
+      <td>{{ v.produto.nome if v.produto else 'SEM PRODUTO' }}</td>
+      <td>{{ v.quantidade }}</td>
+      <td>R$ {{ "%.2f"|format(v.receita_bruta) }}</td>
+      <td>R$ {{ "%.2f"|format(v.comissao) }}</td>
+      <td>R$ {{ "%.2f"|format(v.receita_liquida) }}</td>
+      <td>R$ {{ "%.2f"|format(v.custo_total) }}</td>
+      <td>R$ {{ "%.2f"|format(v.lucro_liquido) }}</td>
+      <td>
+        <a href="{{ url_for('excluir_venda', id=v.id) }}"
+           class="btn btn-danger"
+           onclick="return confirm('Excluir esta venda?');">
+           Excluir
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

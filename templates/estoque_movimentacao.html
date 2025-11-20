@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Movimentar Estoque — {{ produto.nome }}</h1>
+
+<form method="POST">
+  <label>Tipo</label>
+  <select name="tipo" required>
+    <option value="entrada">Entrada</option>
+    <option value="saida">Saída</option>
+  </select>
+
+  <label>Quantidade</label>
+  <input type="number" name="quantidade" required min="1">
+
+  <button class="btn btn-success" type="submit">Aplicar</button>
+  <a href="{{ url_for('estoque_view') }}" class="btn btn-danger">Cancelar</a>
+</form>
+
+{% endblock %}

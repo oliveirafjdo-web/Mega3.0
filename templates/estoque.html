@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Estoque</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Produto</th>
+      <th>Estoque Atual</th>
+      <th>Estoque Mínimo</th>
+      <th>Status</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for p in produtos %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.nome }}</td>
+      <td>{{ p.estoque }}</td>
+      <td>{{ p.estoque_min }}</td>
+      <td>
+        {% if p.estoque < p.estoque_min %}
+          <span style="color:red; font-weight:bold;">⚠️ Baixo</span>
+        {% else %}
+          <span style="color:green; font-weight:bold;">OK</span>
+        {% endif %}
+      </td>
+      <td>
+        <a href="{{ url_for('movimentar_estoque', id=p.id) }}" class="btn btn-primary">Movimentar</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

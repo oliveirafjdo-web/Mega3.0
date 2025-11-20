@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Produtos</h1>
+
+<a href="{{ url_for('novo_produto') }}" class="btn btn-primary">+ Adicionar Produto</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Produto</th>
+      <th>SKU</th>
+      <th>Custo</th>
+      <th>Preço</th>
+      <th>Estoque</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for p in produtos %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.nome }}</td>
+      <td>{{ p.sku }}</td>
+      <td>R$ {{ "%.2f"|format(p.custo) }}</td>
+      <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+      <td>{{ p.estoque }}</td>
+      <td>
+        <a href="{{ url_for('editar_produto', id=p.id) }}" class="btn btn-warning">Editar</a>
+        <a href="{{ url_for('excluir_produto', id=p.id) }}" class="btn btn-danger"
+           onclick="return confirm('Deseja realmente excluir este produto?');">
+           Excluir
+        </a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

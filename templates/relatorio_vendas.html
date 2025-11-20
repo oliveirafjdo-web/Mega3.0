@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Relatório de Vendas</h1>
+
+<form method="GET">
+  <label>Período inicial:</label>
+  <input type="date" name="ini" value="{{ request.args.get('ini', '') }}">
+
+  <label>Período final:</label>
+  <input type="date" name="fim" value="{{ request.args.get('fim', '') }}">
+
+  <button class="btn btn-primary">Filtrar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Produto</th>
+      <th>Quantidade</th>
+      <th>Receita Bruta</th>
+      <th>Comissão</th>
+      <th>Receita Líquida</th>
+      <th>Custo Total</th>
+      <th>Lucro Total</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for r in relatorio %}
+    <tr>
+      <td>{{ r.produto }}</td>
+      <td>{{ r.quantidade }}</td>
+      <td>R$ {{ "%.2f"|format(r.receita_bruta) }}</td>
+      <td>R$ {{ "%.2f"|format(r.comissao_total) }}</td>
+      <td>R$ {{ "%.2f"|format(r.receita_liquida) }}</td>
+      <td>R$ {{ "%.2f"|format(r.custo_total) }}</td>
+      <td>R$ {{ "%.2f"|format(r.lucro_total) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+
+  <tfoot>
+    <tr style="background:#eef;">
+      <th>Total</th>
+      <th>{{ totais.qtd }}</th>
+      <th>R$ {{ "%.2f"|format(totais.receita) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.comissao) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.receita_liq) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.custo) }}</th>
+      <th>R$ {{ "%.2f"|format(totais.lucro) }}</th>
+    </tr>
+  </tfoot>
+</table>
+
+{% endblock %}
